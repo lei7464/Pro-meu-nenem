@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffe4e6; /* Rosa claro, romântico */
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .section:last-of-type {
+            margin-bottom: 0;
+        }
+        .section:hover {
+            opacity: 1;
+        }
+        .surprise-box {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: #fff;
+            border: 3px solid #ff69b4; /* Rosa choque */
+            border-radius: 16px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .surprise-box.active {
+            display: flex;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+
+    <!-- Conteúdo da página com mensagens românticas -->
+    <div class="container mx-auto py-10">
+        <h1 class="text-4xl font-bold text-center text-pink-800 mb-10">Para o meu amor, com carinho...</h1>
+        <div class="space-y-8">
+            <div class="section flex items-center justify-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="text-lg text-pink-700">Comece a rolar a página. Quero que você leia cada palavra...</p>
+            </div>
+            <div class="section flex items-center justify-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="text-lg text-pink-700">Lembro do dia em que te conheci, foi como se o mundo ficasse mais colorido.</p>
+            </div>
+            <div class="section flex items-center justify-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="text-lg text-pink-700">Cada momento ao seu lado é uma lembrança que guardo no coração.</p>
+            </div>
+            <div class="section flex items-center justify-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="text-lg text-pink-700">Você me inspira a ser uma pessoa melhor todos os dias. Sua força é a minha força.</p>
+            </div>
+            <div class="section flex items-center justify-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="text-lg text-pink-700">Obrigado por todas as risadas, os abraços e os momentos silenciosos que compartilhamos.</p>
+            </div>
+            <div class="section flex items-center justify-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="text-lg text-pink-700">Sua presença ilumina minha vida de um jeito que eu nunca imaginei.</p>
+            </div>
+            <div class="section flex items-center justify-center bg-white p-8 rounded-xl shadow-lg">
+                <p class="text-lg text-pink-700">Continue rolando, o final está chegando...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Caixa de surpresa, inicialmente escondida -->
+    <div id="surprise-box" class="surprise-box">
+        <h2 class="text-3xl font-bold text-pink-600 mb-4 text-center">Para o meu amor, a surpresa é você!</h2>
+        <img id="surprise-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZjU4YjQxOWZ4Mm44d216dWFvMXR4MWJndG5xYzVsd3c2M2tma2E0cCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/k3zSg89tY29n3B4O0Z/giphy.gif" alt="Coração animado" class="rounded-lg shadow-md mb-4">
+        <audio id="surprise-audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" preload="auto"></audio>
+        <p class="text-gray-600 text-center font-bold">Eu te amo muito!</p>
+    </div>
+
+    <script>
+        const surpriseBox = document.getElementById('surprise-box');
+        const surpriseAudio = document.getElementById('surprise-audio');
+
+        let hasPlayed = false;
+
+        window.addEventListener('scroll', () => {
+            // Calcula a distância do fundo da página
+            const scrollHeight = document.documentElement.scrollHeight;
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const clientHeight = document.documentElement.clientHeight;
+
+            // Define um limite para o evento, 200 pixels antes do fim
+            if (scrollTop + clientHeight >= scrollHeight - 200) {
+                if (!hasPlayed) {
+                    surpriseBox.classList.add('active');
+                    surpriseAudio.play();
+                    hasPlayed = true;
+                }
+            } else {
+                // Se o usuário rolar para cima, esconde a caixa e reinicia o áudio
+                if (hasPlayed) {
+                    surpriseBox.classList.remove('active');
+                    surpriseAudio.pause();
+                    surpriseAudio.currentTime = 0;
+                    hasPlayed = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
